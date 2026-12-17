@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beautify adds a space in Tailwind @apply hover: and breaks [attr~=value]</title>
+<meta name="description" content="Beautify 1.5.0 writes @apply hover:bg-red-500 as hover: bg-red-500 (issue #408), and with space_around_combinator turns [data-x~=&quot;a&quot;] into invalid CSS (#331). Both fixed in the maintained fork.">
+<link rel="canonical" href="https://arvtekearn.github.io/beautify-maintained/css-tailwind-attribute-selectors/">
+<meta property="og:type" content="article"><meta property="og:title" content="Beautify adds a space in Tailwind @apply hover: and breaks [attr~=value]">
+<meta property="og:description" content="Beautify 1.5.0 writes @apply hover:bg-red-500 as hover: bg-red-500 (issue #408), and with space_around_combinator turns [data-x~=&quot;a&quot;] into invalid CSS (#331). Both fixed in the maintained fork."><meta property="og:url" content="https://arvtekearn.github.io/beautify-maintained/css-tailwind-attribute-selectors/">
+<style>
+:root{--fg:#1d2330;--mut:#5b6475;--acc:#1e5aa8;--bg:#fff;--code:#f4f5f8;--bd:#e3e6ec}
+@media (prefers-color-scheme:dark){:root{--fg:#e6e8ee;--mut:#9aa3b5;--acc:#6ea8ff;--bg:#12151c;--code:#1c212b;--bd:#2a303c}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 20px}
+header{padding-top:18px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+header a.brand{font-weight:700;color:var(--fg);text-decoration:none}
+nav{font-size:14px;margin-top:6px}nav a{margin-right:12px;white-space:nowrap;display:inline-block}
+a{color:var(--acc)}h1{font-size:1.9em;line-height:1.25;margin:.8em 0 .4em}h2{margin-top:1.6em}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}code{background:var(--code);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+.lead{font-size:1.1em;color:var(--mut)}.help{border-left:4px solid var(--acc);padding:6px 12px;background:var(--code);border-radius:4px}
+.cta a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none}
+blockquote{margin:0;padding:4px 14px;border-left:4px solid var(--bd);color:var(--mut)}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--bd);margin-top:40px;padding-top:12px;padding-bottom:30px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Beautify adds a space in Tailwind @apply hover: and breaks [attr~=value]", "description": "Beautify 1.5.0 writes @apply hover:bg-red-500 as hover: bg-red-500 (issue #408), and with space_around_combinator turns [data-x~=\"a\"] into invalid CSS (#331). Both fixed in the maintained fork.", "url": "https://arvtekearn.github.io/beautify-maintained/css-tailwind-attribute-selectors/", "dateModified": "2026-12-17"}</script>
+</head><body>
+<header><a class="brand" href="https://arvtekearn.github.io/beautify-maintained/">Beautify (Maintained)</a><nav><a href="https://arvtekearn.github.io/beautify-maintained/">Home</a><a href="https://arvtekearn.github.io/beautify-maintained/beautify-deprecated/">Deprecated?</a><a href="https://arvtekearn.github.io/beautify-maintained/optional-chaining/">?. and ??</a><a href="https://arvtekearn.github.io/beautify-maintained/jsx-react/">JSX</a><a href="https://arvtekearn.github.io/beautify-maintained/css-tailwind-attribute-selectors/">CSS / Tailwind</a><a href="https://arvtekearn.github.io/beautify-maintained/jsbeautifyrc/">.jsbeautifyrc</a><a href="https://arvtekearn.github.io/beautify-maintained/faq/">FAQ</a></nav></header>
+<main>
+
+<h1>Tailwind <code>@apply</code> and attribute selectors</h1>
+<p class="lead"><code>@apply hover:bg-red-500</code> became <code>@apply hover: bg-red-500</code> (<a href="https://github.com/HookyQR/VSCodeBeautify/issues/408">#408</a>), and with
+<code>"space_around_combinator": true</code>, <code>[data-observed~="true"]</code> became <code>[data-observed ~ ="true"]</code>,
+which browsers drop (<a href="https://github.com/HookyQR/VSCodeBeautify/issues/331">#331</a>).</p>
+<h2>Fix</h2>
+<p>The first is fixed by js-beautify 2. The second is still a js-beautify bug in 2.0.3:
+Beautify (Maintained) shields attribute selectors (<code>~=</code> <code>|=</code> <code>^=</code> <code>$=</code> <code>*=</code>) before
+formatting, so <code>a &gt; b</code> still gets its spaces and the selector stays valid.</p>
+
+<h2>Install</h2>
+<ul>
+<li><strong>VS Code</strong>: <a href="https://marketplace.visualstudio.com/items?itemName=arvtekearn.beautify-maintained">Visual Studio Marketplace</a>, or Quick Open (<code>Ctrl+P</code> / <code>Cmd+P</code>) and paste <code>ext install arvtekearn.beautify-maintained</code>.</li>
+<li><strong>Cursor, VSCodium, Windsurf, Gitpod, Eclipse Theia</strong>: <a href="https://open-vsx.org/extension/arvtekearn/beautify-maintained">Open VSX</a>
+(search &ldquo;Beautify (Maintained)&rdquo; in the Extensions view), or <code>codium --install-extension arvtekearn.beautify-maintained</code>.</li>
+</ul>
+<p>Then disable the original <strong>Beautify</strong> (<code>HookyQR.beautify</code>): with both installed, VS Code keeps the old one in <code>editor.defaultFormatter</code>; the command <em>Beautify: Replace the Original Beautify as Default Formatter</em> switches it.
+The fork offers to show it to you once. Your existing configuration keeps working.</p>
+
+
+<p class="help"><strong>Something not working?</strong> Open an issue on <a href="https://github.com/ArvtekEarn/beautify-maintained/issues/new">GitHub</a> with a code sample and your settings: it gets read and answered.</p>
+</main>
+<footer>MIT. Fork of Beautify &copy; HookyQR. js-beautify &copy; Einar Lielmanis, Liam Newman and contributors; not affiliated with them. Not affiliated with Microsoft or the original authors. Updated 2026-12-17.
+<a href="https://github.com/ArvtekEarn/beautify-maintained">Source</a> &middot; <a href="https://marketplace.visualstudio.com/items?itemName=arvtekearn.beautify-maintained">Marketplace</a> &middot; <a href="https://open-vsx.org/extension/arvtekearn/beautify-maintained">Open VSX</a>
+&middot; Other maintained forks: <a href="https://arvtekearn.github.io/doxygen-comments-maintained/">Doxygen Comment Generator (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/autodocstring-maintained/">autoDocstring (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/import-cost-maintained/">Import Cost (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/bash-debug-maintained/">Bash Debug (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/codemetrics-maintained/">CodeMetrics (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/auto-rename-tag-maintained/">Auto Rename Tag (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/code-runner-maintained/">Code Runner (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/image-preview-maintained/">Image Preview (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/prettier-eslint-maintained/">Prettier ESLint (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/clang-format-maintained/">Clang-Format (Maintained)</a></footer>
+</body></html>
