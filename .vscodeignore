@@ -1,0 +1,9 @@
+**
+!dist/extension.js
+!dist/web.js
+!schema/beautifyrc.json
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE.txt
+!images/icon.png

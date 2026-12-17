@@ -1,0 +1,287 @@
+{
+  "name": "beautify-maintained",
+  "displayName": "Beautify (Maintained)",
+  "description": "Beautify JavaScript, JSON, CSS, SCSS, Less and HTML with js-beautify 2. Maintained fork of HookyQR's Beautify (deprecated): ?. ?? &&= #private fields, JSX, Tailwind, Django/Jinja templates, selections keep their indent, .editorconfig, web and remote.",
+  "version": "1.6.0",
+  "publisher": "arvtekearn",
+  "author": "ArvtekEarn",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "galleryBanner": {
+    "color": "#1E3A5A",
+    "theme": "dark"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "keywords": [
+    "beautify",
+    "js-beautify",
+    "formatter",
+    "javascript",
+    "json",
+    "css",
+    "scss",
+    "less",
+    "html",
+    "jsbeautifyrc",
+    "maintained"
+  ],
+  "bugs": {
+    "url": "https://github.com/ArvtekEarn/beautify-maintained/issues"
+  },
+  "homepage": "https://github.com/ArvtekEarn/beautify-maintained#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ArvtekEarn/beautify-maintained"
+  },
+  "main": "./dist/extension.js",
+  "browser": "./dist/web.js",
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less",
+    "onLanguage:html",
+    "onLanguage:django-html",
+    "onLanguage:jinja-html",
+    "onLanguage:handlebars",
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "jsonc",
+        "filenames": [
+          ".jsbeautifyrc"
+        ]
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": ".jsbeautifyrc",
+        "url": "./schema/beautifyrc.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "beautify-maintained.beautify",
+        "title": "Beautify Selection",
+        "category": "Beautify"
+      },
+      {
+        "command": "beautify-maintained.beautifyFile",
+        "title": "Beautify File",
+        "category": "Beautify"
+      },
+      {
+        "command": "beautify-maintained.setDefaultFormatter",
+        "title": "Use as Default Formatter",
+        "category": "Beautify"
+      },
+      {
+        "command": "beautify-maintained.migrateDefaultFormatter",
+        "title": "Replace the Original Beautify as Default Formatter",
+        "category": "Beautify"
+      },
+      {
+        "command": "beautify-maintained.showOutput",
+        "title": "Show Log",
+        "category": "Beautify"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Beautify",
+      "properties": {
+        "beautify.ignore": {
+          "type": [
+            "string",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Glob patterns (relative to the workspace folder, forward slashes, also on Windows) of files that Format Document / Format Selection / format on save leave alone. The Beautify commands still format them.",
+          "scope": "resource"
+        },
+        "beautify.config": {
+          "type": [
+            "string",
+            "object",
+            "null"
+          ],
+          "default": null,
+          "description": "Path to a .jsbeautifyrc-style file (absolute or relative to the workspace folder), or an object with js-beautify options. A .jsbeautifyrc found in the file's folder or above takes precedence. Options are merged over the editor's tab size / insert spaces and .editorconfig.",
+          "scope": "resource"
+        },
+        "beautify.language": {
+          "type": "object",
+          "description": "Which files each beautifier (js, css, html) formats: an array of VS Code language ids, or an object with `type` (language ids), `ext` (file extensions without the dot) and `filename`. Set a type to null to turn it off.",
+          "default": {
+            "js": {
+              "type": [
+                "javascript",
+                "javascriptreact",
+                "json",
+                "jsonc"
+              ],
+              "filename": [
+                ".jshintrc",
+                ".jsbeautifyrc"
+              ]
+            },
+            "css": [
+              "css",
+              "less",
+              "scss"
+            ],
+            "html": [
+              "htm",
+              "html",
+              "django-html",
+              "jinja-html",
+              "handlebars"
+            ]
+          },
+          "properties": {
+            "js": {
+              "type": [
+                "object",
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "description": "Array of language types, or an object containing types, extensions and filenames to associate",
+              "properties": {
+                "type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "VS Code language name"
+                },
+                "ext": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "File extensions (without the leading dot)"
+                },
+                "filename": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Full filenames (eg: '.jsbeautifyrc')"
+                }
+              }
+            },
+            "css": {
+              "type": [
+                "object",
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "description": "Array of language types, or an object containing types, extensions and filenames to associate",
+              "properties": {
+                "type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "VS Code language name"
+                },
+                "ext": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "File extensions (without the leading dot)"
+                },
+                "filename": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Full filenames (eg: '.jsbeautifyrc')"
+                }
+              }
+            },
+            "html": {
+              "type": [
+                "object",
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "description": "Array of language types, or an object containing types, extensions and filenames to associate",
+              "properties": {
+                "type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "VS Code language name"
+                },
+                "ext": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "File extensions (without the leading dot)"
+                },
+                "filename": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Full filenames (eg: '.jsbeautifyrc')"
+                }
+              }
+            }
+          },
+          "scope": "window"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.js",
+    "test": "node build.js && node --test test/",
+    "vscode:prepublish": "node build.js",
+    "package": "vsce package --no-yarn --no-dependencies -o beautify-maintained.vsix"
+  },
+  "dependencies": {
+    "brace-expansion": "^5.1.6",
+    "js-beautify": "2.0.3",
+    "jsonc-parser": "3.3.1",
+    "minimatch": "^10.2.6"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2",
+    "editorconfig": "^3.0.2",
+    "esbuild": "^0.25.12",
+    "old-beautify": "npm:js-beautify@1.10.0"
+  }
+}
