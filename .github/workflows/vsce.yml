@@ -3,6 +3,7 @@ name: Publish to VS Code Marketplace
 # Runs by hand, on a change to this file, and hourly: it skips quietly while the VSCE_PAT secret or a release is
 # missing, or when that version is already on the Marketplace (public gallery API). So it publishes by itself as soon
 # as VSCE_PAT is added as an organisation secret (added 12 Dec 2026).
+# 17 Dec 2026: v1.6.0 tag run stopped at Open VSX (registry read-only); this job publishes the Marketplace independently.
 on:
   workflow_dispatch:
   schedule:
