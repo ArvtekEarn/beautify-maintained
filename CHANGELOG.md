@@ -1,5 +1,8 @@
 # Changelog
 
+### 1.6.1 (22 December 2026)
+* Store listing: clearer name, description and keywords, so the extension is easier to find. No code change.
+
 ### 1.6.0 (Beautify (Maintained), first release of the fork)
 * js-beautify **2.0.3** (was 1.10.0): optional chaining and nullish coalescing (#401 #402 #411 #415), logical assignment (#410),
   `#private` class members, numeric separators, tagged templates (#395) and Tailwind variants in `@apply` (#408).

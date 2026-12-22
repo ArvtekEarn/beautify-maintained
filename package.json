@@ -1,8 +1,8 @@
 {
   "name": "beautify-maintained",
-  "displayName": "Beautify (Maintained)",
-  "description": "Beautify JavaScript, JSON, CSS, SCSS, Less and HTML with js-beautify 2. Maintained fork of HookyQR's Beautify (deprecated): ?. ?? &&= #private fields, JSX, Tailwind, Django/Jinja templates, selections keep their indent, .editorconfig, web and remote.",
-  "version": "1.6.0",
+  "displayName": "Beautify (Maintained) - JavaScript, JSON, CSS, HTML Formatter",
+  "description": "Beautify JavaScript, JSON, CSS, SCSS, Less and HTML code with js-beautify 2. Maintained fork of HookyQR's Beautify (deprecated), same settings and .jsbeautifyrc: handles ?. ?? &&= #private fields, JSX, Tailwind, Django/Jinja templates, .editorconfig, web and remote.",
+  "version": "1.6.1",
   "publisher": "arvtekearn",
   "author": "ArvtekEarn",
   "license": "MIT",
@@ -17,19 +17,7 @@
   "categories": [
     "Formatters"
   ],
-  "keywords": [
-    "beautify",
-    "js-beautify",
-    "formatter",
-    "javascript",
-    "json",
-    "css",
-    "scss",
-    "less",
-    "html",
-    "jsbeautifyrc",
-    "maintained"
-  ],
+  "keywords": ["beautify", "js-beautify", "beautifier", "beautify javascript", "beautify json", "beautify html", "beautify css", "format html", "formatter", "format", "javascript", "json", "css", "scss", "less", "html", "jsbeautifyrc", "maintained"],
   "bugs": {
     "url": "https://github.com/ArvtekEarn/beautify-maintained/issues"
   },
